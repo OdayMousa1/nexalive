@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexa Live · Framework · 24 Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { background: var(--bg); color: var(--text-primary); font-family: var(--font-primary); }
+
+    .page-header {
+      padding: var(--space-16) var(--space-6) var(--space-8);
+      max-width: var(--content-max);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .page-header .eyebrow {
+      display: inline-block;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--r-full);
+      background: var(--primary-50);
+      color: var(--primary-dark);
+      font-size: var(--text-tiny);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-4);
+    }
+    .page-header h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 900;
+      margin: 0 0 var(--space-3);
+      letter-spacing: -0.03em;
+    }
+    .page-header p {
+      font-size: var(--text-body);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .controls {
+      max-width: var(--content-max);
+      margin: 0 auto var(--space-8);
+      padding: 0 var(--space-6);
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .section-group {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+    }
+    .group-title {
+      font-size: var(--text-h2);
+      font-weight: 800;
+      margin: 0 0 var(--space-2);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .group-title .num {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: var(--r-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-caption);
+      font-weight: 800;
+    }
+    .group-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-6);
+      font-size: var(--text-caption);
+    }
+
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-10);
+      justify-items: center;
+    }
+
+    .screen-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .screen-num {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(31, 41, 55, 0.9);
+      color: white;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      z-index: 5;
+    }
+    .screen-name {
+      font-size: var(--text-caption);
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+    }
+    .screen-name-en {
+      font-size: var(--text-tiny);
+      color: var(--text-tertiary);
+      font-family: var(--font-mono);
+    }
+
+    /* Phone wireframe styling */
+    .wf-phone {
+      width: var(--phone-w);
+      height: var(--phone-h);
+      background: white;
+      border-radius: var(--r-2xl);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.12);
+      overflow: hidden;
+      position: relative;
+      border: 6px solid #1F2937;
+      display: flex;
+      flex-direction: column;
+    }
+    .wf-notch {
+      position: absolute;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 100px; height: 22px;
+      background: #1F2937;
+      border-radius: var(--r-full);
+      z-index: 10;
+    }
+    .wf-status {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-5);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 6px;
+    }
+    .wf-status-icons { display: flex; gap: 6px; }
+    .wf-status-icons div {
+      width: 14px; height: 8px;
+      background: #1F2937;
+      border-radius: 2px;
+    }
+
+    .wf-content {
+      flex: 1;
+      padding: var(--space-4);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    /* Generic primitives */
+    .wf-rect {
+      background: white;
+      border: 1.5px solid #1F2937;
+      border-radius: var(--r-md);
+    }
+    .wf-grey-light { background: #F5F5F5; border-color: #D4D4D4; }
+    .wf-grey-dark { background: #1F2937; border-color: #1F2937; }
+
+    .wf-line {
+      height: 8px;
+      background: #E5E5E5;
+      border-radius: 4px;
+    }
+    .wf-line.dark { background: #1F2937; }
+    .wf-line.med { background: #A3A3A3; }
+    .wf-line.s30 { width: 30%; }
+    .wf-line.s50 { width: 50%; }
+    .wf-line.s70 { width: 70%; }
+    .wf-line.s90 { width: 90%; }
+    .wf-line.h12 { height: 12px; }
+    .wf-line.h16 { height: 16px; }
+    .wf-line.h20 { height: 20px; }
+
+    .wf-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #F5F5F5;
+      border: 1.5px solid #1F2937;
+      flex-shrink: 0;
+    }
+    .wf-circle.sm { width: 24px; height: 24px; }
+    .wf-circle.lg { width: 80px; height: 80px; }
+    .wf-circle.xl { width: 120px; height: 120px; }
+
+    .wf-image {
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #F5F5F5,
+          #F5F5F5 6px,
+          #E5E5E5 6px,
+          #E5E5E5 12px
+        );
+      border: 1.5px solid #1F2937;
+      border-radius: var(--r-md);
+      flex-shrink: 0;
+    }
+
+    .wf-icon-box {
+      width: 24px; height: 24px;
+      background: #F5F5F5;
+      border: 1.5px solid #1F2937;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .wf-btn {
+      height: 48px;
+      background: #1F2937;
+      border-radius: var(--r-md);
+      border: 1.5px solid #1F2937;
+    }
+    .wf-btn.outline {
+      background: white;
+      border: 1.5px solid #1F2937;
+    }
+
+    .wf-input {
+      height: 48px;
+      background: white;
+      border: 1.5px solid #1F2937;
+      border-radius: var(--r-md);
+    }
+
+    .wf-pill {
+      height: 32px;
+      background: #F5F5F5;
+      border: 1.5px solid #1F2937;
+      border-radius: var(--r-full);
+    }
+    .wf-pill.dark { background: #1F2937; }
+
+    .wf-tab {
+      flex: 1;
+      height: 48px;
+      background: white;
+      border: 1.5px solid #1F2937;
+      border-radius: var(--r-md);
+    }
+    .wf-tab.active { background: #1F2937; }
+
+    .wf-row { display: flex; align-items: center; gap: var(--space-2); }
+    .wf-col { display: flex; flex-direction: column; gap: var(--space-2); }
+    .wf-flex-1 { flex: 1; min-width: 0; }
+    .wf-between { display: flex; align-items: center; justify-content: space-between; }
+
+    .wf-bottom-nav {
+      margin-top: auto;
+      background: white;
+      border-top: 1.5px solid #1F2937;
+      padding: var(--space-2) var(--space-2) var(--space-3);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-1);
+    }
+    .wf-bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .wf-bottom-nav-item div:first-child {
+      width: 22px; height: 22px;
+      background: #F5F5F5;
+      border: 1.5px solid #1F2937;
+      border-radius: 4px;
+    }
+    .wf-bottom-nav-item div:last-child {
+      width: 32px; height: 6px;
+      background: #D4D4D4;
+      border-radius: 2px;
+    }
+    .wf-bottom-nav-item.active div:first-child { background: #1F2937; }
+    .wf-bottom-nav-item.active div:last-child { background: #1F2937; }
+
+    .wf-header {
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #1F2937;
+    }
+
+    .wf-x { font-family: var(--font-mono); font-size: 11px; color: #404040; font-weight: 600; }
+    .wf-label { font-family: var(--font-mono); font-size: 11px; color: #1F2937; font-weight: 700; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="top-nav-brand" href="index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+        </svg>
+      </div>
+      Nexa Live
+    </a>
+    <div class="top-nav-links">
+      <a class="top-nav-link" href="index.html">الرئيسية</a>
+      <a class="top-nav-link" href="cover.html">Cover</a>
+      <a class="top-nav-link active" href="framework.html">Framework</a>
+      <a class="top-nav-link" href="ui.html">UI / UX</a>
+      <a class="top-nav-link" href="logo.html">Logo</a>
+      <button class="theme-toggle" aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="eyebrow">02 · Framework</div>
+    <h1>الإطار الأولي</h1>
+    <p>٢٤ تصميم ابتدائي بالأبيض والأسود لتدفق التطبيق الكامل · مسودة هيكلية للمشروع</p>
+  </div>
+
+  <!-- Group 1: Auth & Onboarding -->
+  <section class="section-group">
+    <h2 class="group-title"><span class="num">A</span> المصادقة والتعريف</h2>
+    <p class="group-subtitle">Authentication & Onboarding · Splash · Onboarding · Login · Register · OTP</p>
+    <div class="screens-grid">
+
+      <!-- 1. Splash -->
+      <div class="screen-wrap">
+        <div class="screen-num">01</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="align-items:center;justify-content:center;gap:24px">
+            <div class="wf-circle xl" style="background:#1F2937"></div>
+            <div class="wf-line dark" style="width:120px;height:14px"></div>
+            <div class="wf-line" style="width:80px"></div>
+          </div>
+        </div>
+        <div class="screen-name">Splash Screen</div>
+        <div class="screen-name-en">01-splash</div>
+      </div>
+
+      <!-- 2. Onboarding 1 -->
+      <div class="screen-wrap">
+        <div class="screen-num">02</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-6);justify-content:space-between">
+            <div></div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-3);align-items:center">
+              <div class="wf-image" style="width:180px;height:180px;border-radius:50%"></div>
+              <div class="wf-line dark" style="width:80%;height:14px"></div>
+              <div class="wf-line" style="width:90%"></div>
+              <div class="wf-line s70"></div>
+              <div class="wf-row" style="gap:6px;margin-top:var(--space-3)">
+                <div style="width:24px;height:6px;background:#1F2937;border-radius:3px"></div>
+                <div style="width:6px;height:6px;background:#D4D4D4;border-radius:3px"></div>
+                <div style="width:6px;height:6px;background:#D4D4D4;border-radius:3px"></div>
+              </div>
+            </div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">Onboarding 1 · Discovery</div>
+        <div class="screen-name-en">02-onboarding-1</div>
+      </div>
+
+      <!-- 3. Onboarding 2 -->
+      <div class="screen-wrap">
+        <div class="screen-num">03</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-6);justify-content:space-between">
+            <div></div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-3);align-items:center">
+              <div class="wf-image" style="width:180px;height:180px;border-radius:50%"></div>
+              <div class="wf-line dark" style="width:80%;height:14px"></div>
+              <div class="wf-line" style="width:90%"></div>
+              <div class="wf-line s70"></div>
+              <div class="wf-row" style="gap:6px;margin-top:var(--space-3)">
+                <div style="width:6px;height:6px;background:#D4D4D4;border-radius:3px"></div>
+                <div style="width:24px;height:6px;background:#1F2937;border-radius:3px"></div>
+                <div style="width:6px;height:6px;background:#D4D4D4;border-radius:3px"></div>
+              </div>
+            </div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">Onboarding 2 · Trust</div>
+        <div class="screen-name-en">03-onboarding-2</div>
+      </div>
+
+      <!-- 4. Onboarding 3 -->
+      <div class="screen-wrap">
+        <div class="screen-num">04</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-6);justify-content:space-between">
+            <div></div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-3);align-items:center">
+              <div class="wf-image" style="width:180px;height:180px;border-radius:50%"></div>
+              <div class="wf-line dark" style="width:80%;height:14px"></div>
+              <div class="wf-line" style="width:90%"></div>
+              <div class="wf-line s70"></div>
+              <div class="wf-row" style="gap:6px;margin-top:var(--space-3)">
+                <div style="width:6px;height:6px;background:#D4D4D4;border-radius:3px"></div>
+                <div style="width:6px;height:6px;background:#D4D4D4;border-radius:3px"></div>
+                <div style="width:24px;height:6px;background:#1F2937;border-radius:3px"></div>
+              </div>
+            </div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">Onboarding 3 · Security</div>
+        <div class="screen-name-en">04-onboarding-3</div>
+      </div>
+
+      <!-- 5. Login -->
+      <div class="screen-wrap">
+        <div class="screen-num">05</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-6);gap:var(--space-4);justify-content:center">
+            <div class="wf-circle lg" style="margin:0 auto var(--space-3)"></div>
+            <div class="wf-line dark" style="width:60%;height:14px;margin:0 auto"></div>
+            <div style="height:var(--space-3)"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-btn"></div>
+            <div class="wf-line s50" style="margin:var(--space-2) auto 0"></div>
+          </div>
+        </div>
+        <div class="screen-name">تسجيل الدخول</div>
+        <div class="screen-name-en">05-login</div>
+      </div>
+
+      <!-- 6. Register -->
+      <div class="screen-wrap">
+        <div class="screen-num">06</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-5);gap:var(--space-3)">
+            <div class="wf-row">
+              <div class="wf-icon-box"></div>
+              <div class="wf-flex-1"></div>
+              <div class="wf-line dark" style="width:60px"></div>
+            </div>
+            <div class="wf-line dark" style="width:70%;height:14px"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-input"></div>
+            <div class="wf-row" style="gap:var(--space-2)">
+              <div class="wf-tab active"></div>
+              <div class="wf-tab"></div>
+            </div>
+            <div class="wf-line" style="width:50%"></div>
+            <div class="wf-line" style="width:80%"></div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">إنشاء حساب</div>
+        <div class="screen-name-en">06-register</div>
+      </div>
+
+      <!-- 7. OTP -->
+      <div class="screen-wrap">
+        <div class="screen-num">07</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-6);gap:var(--space-3);justify-content:center;align-items:center">
+            <div class="wf-circle" style="width:64px;height:64px"></div>
+            <div class="wf-line dark" style="width:60%;height:14px;margin-top:var(--space-3)"></div>
+            <div class="wf-line" style="width:80%"></div>
+            <div class="wf-row" style="gap:var(--space-2);margin-top:var(--space-4)">
+              <div class="wf-input" style="width:48px"></div>
+              <div class="wf-input" style="width:48px"></div>
+              <div class="wf-input" style="width:48px"></div>
+              <div class="wf-input" style="width:48px"></div>
+            </div>
+            <div class="wf-btn" style="width:100%;margin-top:var(--space-4)"></div>
+          </div>
+        </div>
+        <div class="screen-name">رمز التحقق OTP</div>
+        <div class="screen-name-en">07-otp</div>
+      </div>
+
+      <!-- 8. Verification Success -->
+      <div class="screen-wrap">
+        <div class="screen-num">08</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-6);justify-content:center;align-items:center;gap:var(--space-3)">
+            <div class="wf-circle" style="width:120px;height:120px"></div>
+            <div class="wf-line dark" style="width:70%;height:18px"></div>
+            <div class="wf-line" style="width:80%"></div>
+            <div class="wf-line s70"></div>
+            <div class="wf-btn" style="width:100%;margin-top:var(--space-6)"></div>
+          </div>
+        </div>
+        <div class="screen-name">تم التحقق بنجاح</div>
+        <div class="screen-name-en">08-success</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Group 2: Home & Discovery -->
+  <section class="section-group">
+    <h2 class="group-title"><span class="num">B</span> الرئيسية والاكتشاف</h2>
+    <p class="group-subtitle">Home · Search · Discovery · Property List</p>
+    <div class="screens-grid">
+
+      <!-- 9. Home -->
+      <div class="screen-wrap">
+        <div class="screen-num">09</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-3)">
+            <div class="wf-row" style="justify-content:space-between">
+              <div class="wf-row" style="gap:8px">
+                <div class="wf-circle sm"></div>
+                <div class="wf-col" style="gap:4px">
+                  <div class="wf-line s50"></div>
+                  <div class="wf-line dark s30"></div>
+                </div>
+              </div>
+              <div class="wf-row" style="gap:6px">
+                <div class="wf-icon-box"></div>
+                <div class="wf-icon-box"></div>
+              </div>
+            </div>
+            <div class="wf-input" style="height:40px"></div>
+            <div class="wf-image" style="height:140px;border-radius:16px;position:relative">
+              <div style="position:absolute;bottom:8px;right:8px;width:50px;height:20px;background:#1F2937;border-radius:10px"></div>
+            </div>
+            <div class="wf-row" style="gap:var(--space-2);overflow:hidden">
+              <div class="wf-pill" style="width:70px"></div>
+              <div class="wf-pill dark" style="width:60px"></div>
+              <div class="wf-pill" style="width:80px"></div>
+              <div class="wf-pill" style="width:60px"></div>
+            </div>
+            <div class="wf-row" style="gap:var(--space-3)">
+              <div class="wf-image" style="flex:1;height:120px;border-radius:12px"></div>
+              <div class="wf-image" style="flex:1;height:120px;border-radius:12px"></div>
+            </div>
+            <div class="wf-flex-1"></div>
+          </div>
+          <div class="wf-bottom-nav">
+            <div class="wf-bottom-nav-item active"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+          </div>
+        </div>
+        <div class="screen-name">الرئيسية</div>
+        <div class="screen-name-en">09-home</div>
+      </div>
+
+      <!-- 10. Live Broadcast Viewer -->
+      <div class="screen-wrap">
+        <div class="screen-num">10</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span style="color:white">9:41</span>
+            <div class="wf-status-icons"><div style="background:white"></div><div style="background:white"></div><div style="background:white"></div></div>
+          </div>
+          <div class="wf-content" style="padding:0;background:#1F2937;position:relative">
+            <div class="wf-image" style="flex:1;border-radius:0;border:none"></div>
+            <div style="position:absolute;top:60px;right:12px;left:12px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-row" style="justify-content:space-between">
+                <div class="wf-pill dark" style="width:80px"></div>
+                <div class="wf-pill" style="width:60px"></div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:80px;right:12px;left:12px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-image" style="height:60px;background:rgba(0,0,0,0.5);border-color:rgba(255,255,255,0.2)"></div>
+              <div class="wf-row" style="gap:6px">
+                <div class="wf-input" style="height:36px;background:rgba(255,255,255,0.9)"></div>
+                <div class="wf-icon-box" style="background:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.9)"></div>
+              </div>
+            </div>
+            <div class="wf-bottom-nav" style="background:rgba(0,0,0,0.5);border-top-color:rgba(255,255,255,0.2)">
+              <div class="wf-bottom-nav-item"><div style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div><div style="background:rgba(255,255,255,0.5)"></div></div>
+              <div class="wf-bottom-nav-item"><div style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div><div style="background:rgba(255,255,255,0.5)"></div></div>
+              <div class="wf-bottom-nav-item"><div style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div><div style="background:rgba(255,255,255,0.5)"></div></div>
+              <div class="wf-bottom-nav-item"><div style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div><div style="background:rgba(255,255,255,0.5)"></div></div>
+              <div class="wf-bottom-nav-item"><div style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div><div style="background:rgba(255,255,255,0.5)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">مشاهدة البث المباشر</div>
+        <div class="screen-name-en">10-live-viewer</div>
+      </div>
+
+      <!-- 11. Live Broadcast Host -->
+      <div class="screen-wrap">
+        <div class="screen-num">11</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span style="color:white">9:41</span>
+            <div class="wf-status-icons"><div style="background:white"></div><div style="background:white"></div><div style="background:white"></div></div>
+          </div>
+          <div class="wf-content" style="padding:0;background:#1F2937;position:relative">
+            <div class="wf-image" style="flex:1;border-radius:0;border:none"></div>
+            <div style="position:absolute;top:50px;right:12px;left:12px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-row" style="justify-content:space-between">
+                <div class="wf-row" style="gap:6px">
+                  <div class="wf-circle sm" style="background:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.9)"></div>
+                  <div class="wf-col" style="gap:3px">
+                    <div class="wf-line dark" style="width:50px;height:6px"></div>
+                    <div class="wf-line" style="width:30px;height:5px"></div>
+                  </div>
+                </div>
+                <div class="wf-pill dark" style="width:60px"></div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:120px;right:12px;left:12px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-row" style="justify-content:space-between">
+                <div class="wf-circle sm" style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div>
+                <div class="wf-circle sm" style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div>
+                <div class="wf-circle sm" style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.5)"></div>
+              </div>
+            </div>
+            <div style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:60px;height:60px;background:white;border:3px solid #1F2937;border-radius:50%"></div>
+          </div>
+        </div>
+        <div class="screen-name">بث المشروع (المضيف)</div>
+        <div class="screen-name-en">11-live-host</div>
+      </div>
+
+      <!-- 12. Community Chat -->
+      <div class="screen-wrap">
+        <div class="screen-num">12</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-icon-box"></div>
+              <div class="wf-line dark" style="width:80px"></div>
+            </div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-3)">
+            <div style="display:flex;gap:8px">
+              <div class="wf-circle sm"></div>
+              <div style="flex:1">
+                <div class="wf-rect wf-grey-light" style="padding:10px;border-radius:12px">
+                  <div class="wf-line s70"></div>
+                  <div class="wf-line s50" style="margin-top:6px"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-direction:row-reverse">
+              <div class="wf-circle sm" style="background:#1F2937;border-color:#1F2937"></div>
+              <div style="flex:1">
+                <div class="wf-rect" style="background:#1F2937;border-color:#1F2937;padding:10px;border-radius:12px">
+                  <div class="wf-line" style="width:70%;background:rgba(255,255,255,0.5)"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <div class="wf-circle sm"></div>
+              <div style="flex:1">
+                <div class="wf-rect wf-grey-light" style="padding:10px;border-radius:12px">
+                  <div class="wf-line s50"></div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <div class="wf-circle sm"></div>
+              <div style="flex:1">
+                <div class="wf-rect wf-grey-light" style="padding:10px;border-radius:12px">
+                  <div class="wf-line s70"></div>
+                  <div class="wf-line s30" style="margin-top:6px"></div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-flex-1"></div>
+            <div class="wf-row" style="gap:6px">
+              <div class="wf-input" style="flex:1;height:40px"></div>
+              <div class="wf-icon-box" style="background:#1F2937;border-color:#1F2937"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">الدردشة العامة</div>
+        <div class="screen-name-en">12-chat</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Group 3: Property -->
+  <section class="section-group">
+    <h2 class="group-title"><span class="num">C</span> العقارات</h2>
+    <p class="group-subtitle">Property Details · Search · Filter · Compare</p>
+    <div class="screens-grid">
+
+      <!-- 13. Property Listings -->
+      <div class="screen-wrap">
+        <div class="screen-num">13</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:100px"></div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-3)">
+            <div class="wf-input" style="height:40px"></div>
+            <div class="wf-row" style="gap:var(--space-2)">
+              <div class="wf-pill dark" style="width:70px"></div>
+              <div class="wf-pill" style="width:60px"></div>
+              <div class="wf-pill" style="width:80px"></div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:16px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-image" style="height:120px;border-radius:12px"></div>
+              <div class="wf-line dark" style="width:60%"></div>
+              <div class="wf-line" style="width:80%"></div>
+              <div class="wf-row" style="gap:8px">
+                <div class="wf-line" style="width:30%"></div>
+                <div class="wf-line" style="width:30%"></div>
+                <div class="wf-line" style="width:20%"></div>
+              </div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:16px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-image" style="height:120px;border-radius:12px"></div>
+              <div class="wf-line dark" style="width:60%"></div>
+              <div class="wf-line" style="width:80%"></div>
+              <div class="wf-row" style="gap:8px">
+                <div class="wf-line" style="width:30%"></div>
+                <div class="wf-line" style="width:30%"></div>
+                <div class="wf-line" style="width:20%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">قائمة العقارات</div>
+        <div class="screen-name-en">13-listings</div>
+      </div>
+
+      <!-- 14. Property Details -->
+      <div class="screen-wrap">
+        <div class="screen-num">14</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span style="color:white">9:41</span>
+            <div class="wf-status-icons"><div style="background:white"></div><div style="background:white"></div><div style="background:white"></div></div>
+          </div>
+          <div class="wf-content" style="padding:0;background:white">
+            <div class="wf-image" style="height:300px;border-radius:0;border:none;position:relative">
+              <div style="position:absolute;top:50px;right:16px;left:16px;display:flex;justify-content:space-between">
+                <div class="wf-circle sm" style="background:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.9)"></div>
+                <div class="wf-row" style="gap:6px">
+                  <div class="wf-circle sm" style="background:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.9)"></div>
+                  <div class="wf-circle sm" style="background:rgba(255,255,255,0.9);border-color:rgba(255,255,255,0.9)"></div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:var(--space-4);display:flex;flex-direction:column;gap:10px">
+              <div class="wf-line dark" style="width:80%;height:14px"></div>
+              <div class="wf-line dark" style="width:50%;height:18px"></div>
+              <div class="wf-row" style="gap:8px">
+                <div class="wf-line" style="width:30%"></div>
+                <div class="wf-line" style="width:30%"></div>
+                <div class="wf-line" style="width:25%"></div>
+              </div>
+              <div class="wf-image" style="height:100px"></div>
+              <div class="wf-line" style="width:90%"></div>
+              <div class="wf-line" style="width:90%"></div>
+              <div class="wf-line s70"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">تفاصيل العقار</div>
+        <div class="screen-name-en">14-details</div>
+      </div>
+
+      <!-- 15. Search & Filter -->
+      <div class="screen-wrap">
+        <div class="screen-num">15</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-input" style="flex:1;height:36px"></div>
+            <div class="wf-line" style="width:40px"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-4);gap:var(--space-4)">
+            <div class="wf-col" style="gap:8px">
+              <div class="wf-line dark" style="width:80px"></div>
+              <div class="wf-row" style="gap:8px">
+                <div class="wf-pill dark" style="width:80px"></div>
+                <div class="wf-pill" style="width:70px"></div>
+                <div class="wf-pill" style="width:60px"></div>
+              </div>
+            </div>
+            <div class="wf-col" style="gap:8px">
+              <div class="wf-line dark" style="width:80px"></div>
+              <div class="wf-row" style="gap:8px">
+                <div class="wf-pill" style="width:60px"></div>
+                <div class="wf-pill dark" style="width:80px"></div>
+                <div class="wf-pill" style="width:70px"></div>
+              </div>
+            </div>
+            <div class="wf-col" style="gap:8px">
+              <div class="wf-line dark" style="width:100px"></div>
+              <div class="wf-input" style="height:80px"></div>
+            </div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">البحث والفلترة</div>
+        <div class="screen-name-en">15-search</div>
+      </div>
+
+      <!-- 16. Add Property (Merchant) -->
+      <div class="screen-wrap">
+        <div class="screen-num">16</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:100px"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-4);gap:var(--space-3)">
+            <div class="wf-input"></div>
+            <div class="wf-input" style="height:80px"></div>
+            <div class="wf-input"></div>
+            <div class="wf-image" style="height:100px;display:flex;align-items:center;justify-content:center">
+              <div class="wf-line" style="width:80px"></div>
+            </div>
+            <div class="wf-input"></div>
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-pill dark" style="width:80px"></div>
+              <div class="wf-pill" style="width:70px"></div>
+              <div class="wf-pill" style="width:60px"></div>
+            </div>
+            <div class="wf-flex-1"></div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">إضافة عقار (للشركات)</div>
+        <div class="screen-name-en">16-add-property</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Group 4: Profile & Account -->
+  <section class="section-group">
+    <h2 class="group-title"><span class="num">D</span> الحساب والإعدادات</h2>
+    <p class="group-subtitle">Profile · Settings · Notifications · Saved</p>
+    <div class="screens-grid">
+
+      <!-- 17. Profile -->
+      <div class="screen-wrap">
+        <div class="screen-num">17</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-4);gap:var(--space-3)">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--space-4) 0">
+              <div class="wf-circle lg"></div>
+              <div class="wf-line dark" style="width:100px;height:12px"></div>
+              <div class="wf-line" style="width:140px"></div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px;display:flex;flex-direction:column;gap:10px">
+              <div class="wf-row" style="justify-content:space-between"><div class="wf-line s50"></div><div class="wf-icon-box"></div></div>
+              <div class="wf-row" style="justify-content:space-between"><div class="wf-line s70"></div><div class="wf-icon-box"></div></div>
+              <div class="wf-row" style="justify-content:space-between"><div class="wf-line s30"></div><div class="wf-icon-box"></div></div>
+              <div class="wf-row" style="justify-content:space-between"><div class="wf-line s50"></div><div class="wf-icon-box"></div></div>
+            </div>
+            <div class="wf-flex-1"></div>
+          </div>
+          <div class="wf-bottom-nav">
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item"><div></div><div></div></div>
+            <div class="wf-bottom-nav-item active"><div></div><div></div></div>
+          </div>
+        </div>
+        <div class="screen-name">الملف الشخصي</div>
+        <div class="screen-name-en">17-profile</div>
+      </div>
+
+      <!-- 18. Edit Profile -->
+      <div class="screen-wrap">
+        <div class="screen-num">18</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:80px"></div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-4);gap:var(--space-3);align-items:center">
+            <div class="wf-circle lg" style="position:relative">
+              <div style="position:absolute;bottom:0;right:0;width:24px;height:24px;background:#1F2937;border-radius:50%;border:2px solid white"></div>
+            </div>
+            <div class="wf-flex-1" style="width:100%"></div>
+            <div class="wf-input" style="width:100%"></div>
+            <div class="wf-input" style="width:100%"></div>
+            <div class="wf-input" style="width:100%"></div>
+            <div class="wf-input" style="width:100%"></div>
+            <div class="wf-flex-1" style="width:100%"></div>
+            <div class="wf-btn" style="width:100%"></div>
+          </div>
+        </div>
+        <div class="screen-name">تعديل الملف</div>
+        <div class="screen-name-en">18-edit-profile</div>
+      </div>
+
+      <!-- 19. Notifications -->
+      <div class="screen-wrap">
+        <div class="screen-num">19</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:100px"></div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-2)">
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px;display:flex;gap:10px">
+              <div class="wf-icon-box"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                <div class="wf-line dark" style="width:80%"></div>
+                <div class="wf-line" style="width:60%"></div>
+                <div class="wf-line s30"></div>
+              </div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px;display:flex;gap:10px">
+              <div class="wf-icon-box"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                <div class="wf-line dark" style="width:70%"></div>
+                <div class="wf-line" style="width:80%"></div>
+                <div class="wf-line s30"></div>
+              </div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px;display:flex;gap:10px">
+              <div class="wf-icon-box"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                <div class="wf-line dark" style="width:60%"></div>
+                <div class="wf-line" style="width:50%"></div>
+                <div class="wf-line s30"></div>
+              </div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px;display:flex;gap:10px">
+              <div class="wf-icon-box"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+                <div class="wf-line dark" style="width:80%"></div>
+                <div class="wf-line" style="width:40%"></div>
+                <div class="wf-line s30"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">الإشعارات</div>
+        <div class="screen-name-en">19-notifications</div>
+      </div>
+
+      <!-- 20. Settings -->
+      <div class="screen-wrap">
+        <div class="screen-num">20</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:80px"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-4);gap:var(--space-3)">
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px">
+              <div class="wf-row" style="justify-content:space-between;margin-bottom:10px">
+                <div class="wf-row" style="gap:8px"><div class="wf-icon-box"></div><div class="wf-line s50"></div></div>
+                <div class="wf-circle sm" style="background:#1F2937;border-color:#1F2937"></div>
+              </div>
+              <div class="wf-row" style="justify-content:space-between;margin-bottom:10px">
+                <div class="wf-row" style="gap:8px"><div class="wf-icon-box"></div><div class="wf-line s50"></div></div>
+                <div class="wf-circle sm" style="background:#1F2937;border-color:#1F2937"></div>
+              </div>
+              <div class="wf-row" style="justify-content:space-between;margin-bottom:10px">
+                <div class="wf-row" style="gap:8px"><div class="wf-icon-box"></div><div class="wf-line s50"></div></div>
+                <div class="wf-circle sm"></div>
+              </div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:12px">
+              <div class="wf-row" style="justify-content:space-between;margin-bottom:10px">
+                <div class="wf-row" style="gap:8px"><div class="wf-icon-box"></div><div class="wf-line s50"></div></div>
+                <div class="wf-line s30"></div>
+              </div>
+              <div class="wf-row" style="justify-content:space-between;margin-bottom:10px">
+                <div class="wf-row" style="gap:8px"><div class="wf-icon-box"></div><div class="wf-line s50"></div></div>
+                <div class="wf-line s30"></div>
+              </div>
+              <div class="wf-row" style="justify-content:space-between">
+                <div class="wf-row" style="gap:8px"><div class="wf-icon-box"></div><div class="wf-line s50"></div></div>
+                <div class="wf-line s30"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">الإعدادات</div>
+        <div class="screen-name-en">20-settings</div>
+      </div>
+
+      <!-- 21. Saved Properties -->
+      <div class="screen-wrap">
+        <div class="screen-num">21</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:100px"></div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-3)">
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-pill dark" style="width:60px"></div>
+              <div class="wf-pill" style="width:60px"></div>
+              <div class="wf-pill" style="width:60px"></div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:16px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-image" style="height:120px;border-radius:12px"></div>
+              <div class="wf-line dark" style="width:60%"></div>
+              <div class="wf-line" style="width:80%"></div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-3);border-radius:16px;display:flex;flex-direction:column;gap:8px">
+              <div class="wf-image" style="height:120px;border-radius:12px"></div>
+              <div class="wf-line dark" style="width:60%"></div>
+              <div class="wf-line" style="width:80%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">المحفوظات</div>
+        <div class="screen-name-en">21-saved</div>
+      </div>
+
+      <!-- 22. Subscriptions -->
+      <div class="screen-wrap">
+        <div class="screen-num">22</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:100px"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-4);gap:var(--space-3)">
+            <div class="wf-rect" style="background:#1F2937;border-color:#1F2937;padding:var(--space-4);border-radius:16px;color:white">
+              <div class="wf-line" style="width:60%;background:rgba(255,255,255,0.5)"></div>
+              <div class="wf-line dark" style="width:40%;height:20px;background:white;margin-top:8px"></div>
+              <div class="wf-line" style="width:80%;background:rgba(255,255,255,0.3);margin-top:8px"></div>
+              <div class="wf-line" style="width:60%;background:rgba(255,255,255,0.3);margin-top:6px"></div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-4);border-radius:16px">
+              <div class="wf-line dark" style="width:50%"></div>
+              <div class="wf-line" style="width:30%"></div>
+              <div class="wf-line s70" style="margin-top:6px"></div>
+              <div class="wf-line s50" style="margin-top:6px"></div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:var(--space-4);border-radius:16px">
+              <div class="wf-line dark" style="width:50%"></div>
+              <div class="wf-line" style="width:30%"></div>
+              <div class="wf-line s70" style="margin-top:6px"></div>
+              <div class="wf-line s50" style="margin-top:6px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">الاشتراكات</div>
+        <div class="screen-name-en">22-subscriptions</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Group 5: Dashboards -->
+  <section class="section-group">
+    <h2 class="group-title"><span class="num">E</span> لوحات التحكم</h2>
+    <p class="group-subtitle">Company Dashboard · Admin Dashboard · Analytics</p>
+    <div class="screens-grid">
+
+      <!-- 23. Company Dashboard -->
+      <div class="screen-wrap">
+        <div class="screen-num">23</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-circle sm"></div>
+              <div class="wf-line dark" style="width:80px"></div>
+            </div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-3)">
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:12px">
+                <div class="wf-line dark" style="width:50%;height:14px"></div>
+                <div class="wf-line" style="width:70%;margin-top:6px"></div>
+              </div>
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:12px">
+                <div class="wf-line dark" style="width:50%;height:14px"></div>
+                <div class="wf-line" style="width:70%;margin-top:6px"></div>
+              </div>
+            </div>
+            <div class="wf-image" style="height:140px;border-radius:12px"></div>
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:12px">
+                <div class="wf-line dark" style="width:40%;height:12px"></div>
+                <div class="wf-line" style="width:60%;margin-top:6px"></div>
+              </div>
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:12px">
+                <div class="wf-line dark" style="width:40%;height:12px"></div>
+                <div class="wf-line" style="width:60%;margin-top:6px"></div>
+              </div>
+            </div>
+            <div class="wf-flex-1"></div>
+            <div class="wf-btn"></div>
+          </div>
+        </div>
+        <div class="screen-name">لوحة تحكم الشركة</div>
+        <div class="screen-name-en">23-company</div>
+      </div>
+
+      <!-- 24. Admin Dashboard -->
+      <div class="screen-wrap">
+        <div class="screen-num">24</div>
+        <div class="wf-phone">
+          <div class="wf-notch"></div>
+          <div class="wf-status">
+            <span>9:41</span>
+            <div class="wf-status-icons"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wf-header">
+            <div class="wf-icon-box"></div>
+            <div class="wf-line dark" style="width:100px"></div>
+            <div class="wf-icon-box"></div>
+          </div>
+          <div class="wf-content" style="padding:var(--space-3);gap:var(--space-3)">
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:10px;text-align:center">
+                <div class="wf-line dark" style="width:60%;margin:0 auto;height:14px"></div>
+                <div class="wf-line" style="width:80%;margin:6px auto 0"></div>
+              </div>
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:10px;text-align:center">
+                <div class="wf-line dark" style="width:60%;margin:0 auto;height:14px"></div>
+                <div class="wf-line" style="width:80%;margin:6px auto 0"></div>
+              </div>
+            </div>
+            <div class="wf-row" style="gap:8px">
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:10px;text-align:center">
+                <div class="wf-line dark" style="width:60%;margin:0 auto;height:14px"></div>
+                <div class="wf-line" style="width:80%;margin:6px auto 0"></div>
+              </div>
+              <div class="wf-rect wf-grey-light" style="flex:1;padding:10px;border-radius:10px;text-align:center">
+                <div class="wf-line dark" style="width:60%;margin:0 auto;height:14px"></div>
+                <div class="wf-line" style="width:80%;margin:6px auto 0"></div>
+              </div>
+            </div>
+            <div class="wf-image" style="height:120px;border-radius:12px"></div>
+            <div class="wf-line dark" style="width:80px;height:12px"></div>
+            <div class="wf-rect wf-grey-light" style="padding:10px;border-radius:10px;display:flex;gap:8px">
+              <div class="wf-circle sm"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+                <div class="wf-line dark" style="width:60%"></div>
+                <div class="wf-line" style="width:80%"></div>
+              </div>
+            </div>
+            <div class="wf-rect wf-grey-light" style="padding:10px;border-radius:10px;display:flex;gap:8px">
+              <div class="wf-circle sm"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+                <div class="wf-line dark" style="width:60%"></div>
+                <div class="wf-line" style="width:80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">لوحة تحكم الإدارة</div>
+        <div class="screen-name-en">24-admin</div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer style="padding:var(--space-12) var(--space-6);text-align:center;border-top:1px solid var(--border);color:var(--text-secondary);margin-top:var(--space-12)">
+    <p>© 2026 Nexa Live · Framework v1.0 · 24 Wireframes · Black & White</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

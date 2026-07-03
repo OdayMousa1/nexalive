@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexa Live · Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body { background: var(--bg); color: var(--text-primary); font-family: var(--font-primary); }
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-12) var(--space-6);
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 500px at 50% 0%, rgba(77,182,172,0.15), transparent 60%),
+        var(--bg);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(77,182,172,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77,182,172,0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 88px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin: 0 0 var(--space-4);
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: var(--text-h3);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto var(--space-8);
+      font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-6);
+      max-width: 900px;
+      margin: var(--space-12) auto 0;
+    }
+    .stat {
+      padding: var(--space-5);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+    }
+    .stat-num {
+      font-size: var(--text-h1);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat-label {
+      font-size: var(--text-caption);
+      color: var(--text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    .deliverables {
+      padding: var(--space-16) var(--space-6);
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+    .deliverables h2 {
+      font-size: var(--text-h1);
+      font-weight: 800;
+      margin: 0 0 var(--space-2);
+    }
+    .deliverables > p {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-8);
+    }
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-5);
+    }
+    .deliverable-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: var(--space-6);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: all var(--duration-base) var(--ease-out);
+    }
+    .deliverable-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .deliverable-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-bottom: var(--space-4);
+    }
+    .deliverable-card h3 {
+      font-size: var(--text-h3);
+      font-weight: 800;
+      margin: 0 0 var(--space-2);
+    }
+    .deliverable-card p {
+      color: var(--text-secondary);
+      font-size: var(--text-caption);
+      margin: 0 0 var(--space-4);
+    }
+    .deliverable-count {
+      font-family: var(--font-mono);
+      font-size: var(--text-small);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .features {
+      padding: var(--space-16) var(--space-6);
+      background: var(--surface);
+    }
+    .features-inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+    .features h2 { font-size: var(--text-h1); font-weight: 800; margin: 0 0 var(--space-8); }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+    .feature {
+      padding: var(--space-5);
+      background: var(--bg);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+    }
+    .feature-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--r-md);
+      background: var(--primary-50);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-3);
+    }
+    .feature h4 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin: 0 0 var(--space-1);
+    }
+    .feature p {
+      font-size: var(--text-caption);
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    footer {
+      padding: var(--space-12) var(--space-6);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="top-nav-brand" href="index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+        </svg>
+      </div>
+      Nexa Live
+    </a>
+    <div class="top-nav-links">
+      <a class="top-nav-link active" href="index.html">الرئيسية</a>
+      <a class="top-nav-link" href="cover.html">Cover</a>
+      <a class="top-nav-link" href="framework.html">Framework</a>
+      <a class="top-nav-link" href="ui.html">UI / UX</a>
+      <a class="top-nav-link" href="logo.html">Logo</a>
+      <button class="theme-toggle" aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="cover-version" style="display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-radius:var(--r-full);background:var(--surface);border:1px solid var(--border);font-size:var(--text-caption);color:var(--text-secondary);font-weight:600;margin-bottom:var(--space-6)">
+        <span style="width:8px;height:8px;border-radius:var(--r-full);background:var(--live-red);animation:pulse-live 1.6s infinite"></span>
+        Live Real Estate Platform · v1.0
+      </div>
+      <h1>Nexa <span class="accent">Live</span></h1>
+      <p>منصة البث العقاري المباشر · Premium Modern Real Estate · iOS & Android · Arabic RTL</p>
+      <div class="hero-actions">
+        <a href="cover.html" class="btn btn-primary btn-lg">📐 Cover Page</a>
+        <a href="framework.html" class="btn btn-secondary btn-lg">⚡ Framework (24)</a>
+        <a href="ui.html" class="btn btn-primary btn-lg" style="background:linear-gradient(135deg,#1F2937,#374151)">🎨 UI / UX Final</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">24+</div>
+          <div class="stat-label">شاشة عالية الدقة</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">9</div>
+          <div class="stat-label">صفحات Figma</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">وضع نهاري / ليلي</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$15K</div>
+          <div class="stat-label">جودة المشروع</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deliverables">
+    <h2>المخرجات النهائية</h2>
+    <p>كل ما تحتاجه لتسليم المشروع جاهز · قابل للتحرير · منظم بالكامل</p>
+    <div class="deliverables-grid">
+      <a href="cover.html" class="deliverable-card">
+        <div class="deliverable-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        </div>
+        <h3>Cover Page</h3>
+        <p>نظام التصميم الكامل · الألوان · الطباعة · المسافات · الأيقونات · المكونات</p>
+        <div class="deliverable-count">01 / Design System</div>
+      </a>
+      <a href="framework.html" class="deliverable-card">
+        <div class="deliverable-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Framework</h3>
+        <p>٢٤ شاشة بالأبيض والأسود · التصميم الأولي لتدفق التطبيق الكامل</p>
+        <div class="deliverable-count">02 / 24 Wireframes</div>
+      </a>
+      <a href="ui.html" class="deliverable-card">
+        <div class="deliverable-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>NexaLive UI / UX</h3>
+        <p>التصميم النهائي عالي الدقة · جميع الشاشات · جاهز للتسليم</p>
+        <div class="deliverable-count">03 / 24+ Final Designs</div>
+      </a>
+      <a href="logo.html" class="deliverable-card">
+        <div class="deliverable-icon" style="background:linear-gradient(135deg,var(--live-red),var(--live-red-dark))">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6m11-11h-6M7 12H1m17.65-7.65l-4.24 4.24m-4.82 4.82l-4.24 4.24m12.72 0l-4.24-4.24M9.59 9.59L5.35 5.35"/></svg>
+        </div>
+        <h3>Animated Logo</h3>
+        <p>الشعار المتحرك · House → Pin → Live Pulse · نهاري / ليلي · SVG قابل للتنزيل</p>
+        <div class="deliverable-count">04 / Motion</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="features-inner">
+      <h2>ميزات النظام</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <h4>بث مباشر</h4>
+          <p>عروض عقارية تفاعلية مع المشاهدين</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <h4>دردشة عامة</h4>
+          <p>تفاعل فوري مع المطورين والتجار</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h4>موثقون</h4>
+          <p>جميع المعلنين مرخصون وموثقون</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <h4>اكتشاف ذكي</h4>
+          <p>ابحث عن مشروعك القادم بسهولة</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <h4>المحفوظات</h4>
+          <p>احفظ العقارات المفضلة لديك</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <h4>تواصل مباشر</h4>
+          <p>اتصل أو راسل عبر واتساب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Nexa Live · Premium Real Estate Live Broadcasting Platform</p>
+    <p style="font-size:var(--text-caption);color:var(--text-tertiary);margin-top:var(--space-2)">
+      iOS · Android · Arabic RTL · Day & Night Mode · 24+ Screens
+    </p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

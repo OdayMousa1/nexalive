@@ -1,0 +1,150 @@
+/* =========================================================
+   Nexa Live — Design Tokens
+   Premium Modern Real Estate · Arabic RTL · Mobile
+   ========================================================= */
+
+/* Light Mode (default) */
+:root {
+  /* ----- Brand ----- */
+  --primary: #4DB6AC;
+  --primary-dark: #2E8C83;
+  --primary-light: #6FD0C7;
+  --primary-50: #E6F5F3;
+  --primary-100: #C7E8E3;
+  --primary-200: #A0D9D1;
+  --primary-300: #79C9BF;
+  --primary-400: #5BBFAD;
+  --primary-500: #4DB6AC; /* base */
+  --primary-600: #3FA89C;
+  --primary-700: #2E8C83;
+  --primary-800: #1F6B63;
+  --primary-900: #114A45;
+
+  /* ----- Live / Accent ----- */
+  --live-red: #FF4D4D;
+  --live-red-dark: #D63838;
+  --live-red-soft: #FFE5E5;
+  --accent-gold: #C9A86A;
+  --accent-gold-soft: #F4ECD9;
+
+  /* ----- Neutrals ----- */
+  --bg: #FFFFFF;
+  --surface: #F7F9FA;
+  --surface-2: #EEF4F4;
+  --surface-3: #E2ECEC;
+  --text-primary: #1F2937;
+  --text-secondary: #64748B;
+  --text-tertiary: #94A3B8;
+  --text-on-primary: #FFFFFF;
+  --border: #DDE5E7;
+  --border-strong: #C2CDD0;
+  --divider: #EEF1F2;
+
+  /* ----- Status ----- */
+  --success: #22C55E;
+  --success-soft: #DCFCE7;
+  --warning: #F59E0B;
+  --warning-soft: #FEF3C7;
+  --error: #EF4444;
+  --error-soft: #FEE2E2;
+  --info: #3B82F6;
+  --info-soft: #DBEAFE;
+
+  /* ----- Typography ----- */
+  --font-primary: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cairo', 'Inter', sans-serif;
+  --font-mono: 'SF Mono', Menlo, Monaco, monospace;
+
+  /* Type scale */
+  --text-display: 48px;
+  --text-h1: 32px;
+  --text-h2: 24px;
+  --text-h3: 20px;
+  --text-body: 16px;
+  --text-caption: 14px;
+  --text-small: 12px;
+  --text-tiny: 10px;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+
+  /* ----- Spacing (8pt grid) ----- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* ----- Radius ----- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-2xl: 40px;
+  --r-full: 999px;
+
+  /* ----- Elevation ----- */
+  --shadow-xs: 0 1px 2px rgba(31, 41, 55, 0.04);
+  --shadow-sm: 0 2px 8px rgba(31, 41, 55, 0.06);
+  --shadow-md: 0 8px 24px rgba(31, 41, 55, 0.08);
+  --shadow-lg: 0 16px 40px rgba(31, 41, 55, 0.12);
+  --shadow-xl: 0 24px 64px rgba(31, 41, 55, 0.16);
+  --shadow-primary: 0 12px 32px rgba(77, 182, 172, 0.28);
+  --shadow-live: 0 8px 24px rgba(255, 77, 77, 0.30);
+
+  /* ----- Motion ----- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --duration-slower: 1000ms;
+
+  /* ----- Layout ----- */
+  --phone-w: 390px;
+  --phone-h: 844px;
+  --content-max: 1280px;
+  --nav-h: 72px;
+}
+
+/* Dark Mode (Night) */
+[data-theme="night"] {
+  --bg: #0B1414;
+  --surface: #14202A;
+  --surface-2: #1B2A36;
+  --surface-3: #233442;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+  --text-on-primary: #FFFFFF;
+  --border: #243340;
+  --border-strong: #33454F;
+  --divider: #1B2A36;
+
+  --primary: #6FD0C7;
+  --primary-dark: #4DB6AC;
+  --primary-light: #9FE0D9;
+  --primary-50: #14202A;
+  --primary-100: #1B2A36;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --shadow-primary: 0 12px 32px rgba(111, 208, 199, 0.32);
+}

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexa Live · UI · Dashboards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/ui-screens.css">
+  <style>
+    body { background: var(--bg); color: var(--text-primary); font-family: var(--font-primary); }
+    .page-header { padding: 60px 24px 32px; max-width: 1400px; margin: 0 auto; text-align: center; }
+    .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .page-header h1 { font-size: 40px; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.03em; }
+    .page-header p { color: var(--text-secondary); font-size: 14px; max-width: 600px; margin: 0 auto; }
+    .screens-grid { max-width: 1500px; margin: 0 auto; padding: 32px 24px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 56px 24px; justify-items: center; }
+    .ui-screen-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .ui-screen-label { text-align: center; }
+    .ui-screen-name { font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0; }
+    .ui-screen-num { font-family: var(--font-mono); font-size: 11px; color: var(--primary); font-weight: 700; background: var(--primary-50); padding: 3px 10px; border-radius: 999px; display: inline-block; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="top-nav-brand" href="../index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
+      Nexa Live
+    </a>
+    <div class="top-nav-links">
+      <a class="top-nav-link" href="../index.html">الرئيسية</a>
+      <a class="top-nav-link" href="../cover.html">Cover</a>
+      <a class="top-nav-link" href="../framework.html">Framework</a>
+      <a class="top-nav-link active" href="../ui.html">UI / UX</a>
+      <a class="top-nav-link" href="../logo.html">Logo</a>
+      <button class="theme-toggle" aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="eyebrow">E · 4 شاشات</div>
+    <h1>لوحات التحكم</h1>
+    <p>Company Dashboard · Admin Dashboard · Schedule · Schedule Visit</p>
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:8px;margin-bottom:32px;flex-wrap:wrap">
+    <a href="ui-account.html" class="btn btn-secondary btn-sm">→ السابق: الحساب</a>
+    <a href="../ui.html" class="btn btn-secondary btn-sm">كل المجموعات</a>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- 23 Company Dashboard -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen">
+          <div class="app-bar">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="ui-avatar" style="background:linear-gradient(135deg,#6FD0C7,#4DB6AC);color:white">إ</div>
+              <div>
+                <div style="font-size:10px;color:var(--text-secondary)">شركة</div>
+                <div style="font-size:13px;font-weight:800">الإعمار العقارية</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="icon-btn" style="width:36px;height:36px;position:relative">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+                <span class="icon-btn-badge">5</span>
+              </button>
+              <button class="icon-btn" style="width:36px;height:36px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="padding:0 20px 16px">
+            <div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:18px;padding:16px;color:white;position:relative;overflow:hidden">
+              <svg viewBox="0 0 100 60" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;opacity:0.1"><path d="M0 30 L100 30 M50 0 L50 60" stroke="white" stroke-width="0.5"/></svg>
+              <div style="position:relative;z-index:2">
+                <div style="font-size:11px;opacity:0.9;margin-bottom:4px">إجمالي الإيرادات (هذا الشهر)</div>
+                <div style="font-size:30px;font-weight:900;margin-bottom:6px">428,500 <span style="font-size:14px;font-weight:700">ر.س</span></div>
+                <div style="display:flex;align-items:center;gap:4px;font-size:11px">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+                  <span style="font-weight:700">+24%</span>
+                  <span style="opacity:0.85">مقارنة بالشهر الماضي</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:0 20px 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+            <div class="stat-tile">
+              <div class="stat-tile-label">العقارات</div>
+              <div class="stat-tile-value">28</div>
+              <div class="stat-tile-trend up">↑ 4 جديدة</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">البثوث</div>
+              <div class="stat-tile-value">156</div>
+              <div class="stat-tile-trend up">↑ 12%</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">العملاء المحتملون</div>
+              <div class="stat-tile-value">1,847</div>
+              <div class="stat-tile-trend up">↑ 18%</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">الزيارات</div>
+              <div class="stat-tile-value">342</div>
+              <div class="stat-tile-trend down">↓ 3%</div>
+            </div>
+          </div>
+
+          <div class="sec-head"><h3 class="sec-title">أداء البثوث</h3><a href="#" class="sec-link">التفاصيل</a></div>
+          <div style="padding:0 20px 12px">
+            <div style="background:var(--surface);border-radius:14px;padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;height:80px;gap:4px">
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:60%"></div>
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:80%"></div>
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:45%"></div>
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:90%"></div>
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:70%"></div>
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:55%"></div>
+                <div style="flex:1;background:linear-gradient(to top,var(--primary),var(--primary-light));border-radius:4px 4px 0 0;height:100%"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:var(--text-tertiary);font-weight:600">
+                <span>س</span><span>ج</span><span>خ</span><span>ر</span><span>ث</span><span>ن</span><span>ح</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sec-head"><h3 class="sec-title">الزيارات القادمة</h3><a href="#" class="sec-link">الكل</a></div>
+          <div style="padding:0 20px 100px;display:flex;flex-direction:column;gap:8px">
+            <div class="ui-card" style="padding:10px;display:flex;gap:10px;align-items:center">
+              <div class="ui-avatar ui-avatar-sm" style="background:linear-gradient(135deg,#FFB088,#FF7A50);color:white">س</div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:12px">سارة أحمد</div>
+                <div style="font-size:10px;color:var(--text-secondary)">شقة الياسمين · غداً 2:00 م</div>
+              </div>
+              <button class="icon-btn" style="background:var(--success-soft);color:var(--success);width:30px;height:30px">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+            <div class="ui-card" style="padding:10px;display:flex;gap:10px;align-items:center">
+              <div class="ui-avatar ui-avatar-sm" style="background:linear-gradient(135deg,#B197FC,#7C5CFC);color:white">ع</div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:12px">عبدالله محمد</div>
+                <div style="font-size:10px;color:var(--text-secondary)">فيلا النخيل · 18 يناير</div>
+              </div>
+              <button class="icon-btn" style="background:var(--surface);color:var(--text-secondary);width:30px;height:30px">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">لوحة تحكم الشركة</div>
+        <div class="ui-screen-num">23 · Company Dashboard</div>
+      </div>
+    </div>
+
+    <!-- 24 Admin Dashboard -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone" style="background:var(--bg)">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen">
+          <div class="app-bar" style="background:linear-gradient(135deg,#1F2937,#374151);color:white">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="ui-avatar" style="background:linear-gradient(135deg,#FF4D4D,#D63838);color:white">A</div>
+              <div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.7)">مدير</div>
+                <div style="font-size:13px;font-weight:800">لوحة الإدارة</div>
+              </div>
+            </div>
+            <button class="icon-btn" style="background:rgba(255,255,255,0.15);color:white;width:36px;height:36px">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </button>
+          </div>
+
+          <div style="padding:12px 20px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+            <div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:12px;border-radius:12px;color:white">
+              <div style="font-size:9px;opacity:0.9;text-transform:uppercase;letter-spacing:0.04em">المستخدمين</div>
+              <div style="font-size:22px;font-weight:900;margin-top:2px">12.4K</div>
+              <div style="font-size:10px;display:flex;align-items:center;gap:3px;margin-top:2px">
+                <svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+                +8.2%
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,var(--live-red),var(--live-red-dark));padding:12px;border-radius:12px;color:white">
+              <div style="font-size:9px;opacity:0.9;text-transform:uppercase;letter-spacing:0.04em">البث النشط</div>
+              <div style="font-size:22px;font-weight:900;margin-top:2px">23</div>
+              <div style="font-size:10px;margin-top:2px">الآن</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:12px">
+              <div style="font-size:9px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em">الشركات</div>
+              <div style="font-size:22px;font-weight:900;margin-top:2px">486</div>
+              <div style="font-size:10px;color:var(--success);font-weight:700;display:flex;align-items:center;gap:3px;margin-top:2px">
+                <svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+                +12
+              </div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:12px">
+              <div style="font-size:9px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.04em">الإيرادات</div>
+              <div style="font-size:22px;font-weight:900;margin-top:2px">1.2M</div>
+              <div style="font-size:10px;color:var(--success);font-weight:700;display:flex;align-items:center;gap:3px;margin-top:2px">
+                <svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor"><polyline points="18 15 12 9 6 15"/></svg>
+                +15%
+              </div>
+            </div>
+          </div>
+
+          <div class="sec-head"><h3 class="sec-title">الوحدات</h3></div>
+          <div style="padding:0 20px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <div style="text-align:center;padding:14px 6px;background:var(--surface);border-radius:12px;cursor:pointer;border:1px solid var(--border)">
+              <div style="width:36px;height:36px;background:var(--primary-50);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--primary-dark);margin:0 auto 6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div style="font-size:10px;font-weight:700">المستخدمين</div>
+            </div>
+            <div style="text-align:center;padding:14px 6px;background:var(--surface);border-radius:12px;cursor:pointer;border:1px solid var(--border)">
+              <div style="width:36px;height:36px;background:var(--accent-gold-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--accent-gold);margin:0 auto 6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22h20M2 11h20M5 22V11M19 22V11M9 22V11M15 22V11M2 11l2-7h16l2 7"/></svg>
+              </div>
+              <div style="font-size:10px;font-weight:700">الشركات</div>
+            </div>
+            <div style="text-align:center;padding:14px 6px;background:var(--surface);border-radius:12px;cursor:pointer;border:1px solid var(--border)">
+              <div style="width:36px;height:36px;background:var(--success-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--success);margin:0 auto 6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div style="font-size:10px;font-weight:700">العقارات</div>
+            </div>
+            <div style="text-align:center;padding:14px 6px;background:var(--surface);border-radius:12px;cursor:pointer;border:1px solid var(--border)">
+              <div style="width:36px;height:36px;background:var(--live-red-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--live-red);margin:0 auto 6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </div>
+              <div style="font-size:10px;font-weight:700">البثوث</div>
+            </div>
+            <div style="text-align:center;padding:14px 6px;background:var(--surface);border-radius:12px;cursor:pointer;border:1px solid var(--border)">
+              <div style="width:36px;height:36px;background:var(--warning-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--warning);margin:0 auto 6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              </div>
+              <div style="font-size:10px;font-weight:700">البلاغات</div>
+            </div>
+            <div style="text-align:center;padding:14px 6px;background:var(--surface);border-radius:12px;cursor:pointer;border:1px solid var(--border)">
+              <div style="width:36px;height:36px;background:var(--info-soft);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--info);margin:0 auto 6px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div style="font-size:10px;font-weight:700">التحليلات</div>
+            </div>
+          </div>
+
+          <div class="sec-head"><h3 class="sec-title">البثوث النشطة</h3><a href="#" class="sec-link">عرض الكل</a></div>
+          <div style="padding:0 20px 100px;display:flex;flex-direction:column;gap:8px">
+            <div class="ui-card" style="padding:10px;display:flex;gap:10px;align-items:center">
+              <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#FF4D4D,#D63838);display:flex;align-items:center;justify-content:center;color:white;position:relative">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:12px">شقق الياسمين</div>
+                <div style="font-size:10px;color:var(--text-secondary)">شركة الإعمار · 1,247 مشاهدة</div>
+              </div>
+              <span class="b-pill b-live" style="font-size:9px">مباشر</span>
+            </div>
+            <div class="ui-card" style="padding:10px;display:flex;gap:10px;align-items:center">
+              <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#79C9BF,#2E8C83);display:flex;align-items:center;justify-content:center;color:white">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22V12l10-9 10 9v10"/><path d="M2 22h20M9 22V12h6v10"/></svg>
+              </div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:12px">فلل الدمام</div>
+                <div style="font-size:10px;color:var(--text-secondary)">دار الرياض · 856 مشاهدة</div>
+              </div>
+              <span class="b-pill b-live" style="font-size:9px">مباشر</span>
+            </div>
+            <div class="ui-card" style="padding:10px;display:flex;gap:10px;align-items:center;border:1px solid var(--warning-soft)">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--warning-soft);display:flex;align-items:center;justify-content:center;color:var(--warning)">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              </div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:12px">3 بلاغات جديدة</div>
+                <div style="font-size:10px;color:var(--text-secondary)">تتطلب مراجعة</div>
+              </div>
+              <button class="btn btn-sm" style="background:var(--warning);color:white;border:none;padding:4px 10px">مراجعة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">لوحة تحكم الإدارة</div>
+        <div class="ui-screen-num">24 · Admin Dashboard</div>
+      </div>
+    </div>
+
+    <!-- 25 Schedule Broadcast -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen">
+          <div class="app-bar">
+            <button class="icon-btn" style="background:transparent;width:36px;height:36px">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h1 class="app-bar-title">جدولة بث</h1>
+            <button style="background:transparent;border:none;color:var(--primary);font-weight:700;font-size:13px;cursor:pointer">نشر</button>
+          </div>
+          <div style="padding:0 20px 24px;display:flex;flex-direction:column;gap:14px">
+            <div class="field"><label class="field-label">عنوان البث</label><input class="field-input" value="جولة في شقق الياسمين" style="padding:12px"></div>
+
+            <div class="field">
+              <label class="field-label">العقار</label>
+              <div class="search-bar" style="padding:10px 14px">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input value="برج الياسمين السكني" style="font-size:13px">
+              </div>
+            </div>
+
+            <div class="field"><label class="field-label">التاريخ والوقت</label>
+              <div style="display:flex;gap:6px">
+                <input class="field-input" value="15 يناير 2026" style="padding:12px;flex:1">
+                <input class="field-input" value="7:00 م" style="padding:12px;flex:1">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">المدة المتوقعة</label>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <div class="b-pill b-outline" style="padding:6px 10px">15 دقيقة</div>
+                <div class="b-pill" style="background:var(--primary);color:white;padding:6px 10px">30 دقيقة</div>
+                <div class="b-pill b-outline" style="padding:6px 10px">ساعة</div>
+                <div class="b-pill b-outline" style="padding:6px 10px">ساعتين</div>
+              </div>
+            </div>
+
+            <div class="field"><label class="field-label">الوصف</label>
+              <textarea class="field-input" style="height:80px;padding:12px;resize:none;font-family:inherit">جولة تفصيلية في شقق الياسمين الفاخرة مع إجابات مباشرة على جميع استفساراتكم</textarea>
+            </div>
+
+            <div class="field">
+              <label class="field-label">الإعدادات</label>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:10px">
+                  <div>
+                    <div style="font-weight:600;font-size:12px">السماح بالدردشة</div>
+                    <div style="font-size:10px;color:var(--text-secondary)">يمكن للمشاهدين التفاعل</div>
+                  </div>
+                  <div class="toggle on"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:10px">
+                  <div>
+                    <div style="font-weight:600;font-size:12px">تسجيل البث</div>
+                    <div style="font-size:10px;color:var(--text-secondary)">حفظ في المكتبة</div>
+                  </div>
+                  <div class="toggle on"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:10px">
+                  <div>
+                    <div style="font-weight:600;font-size:12px">إرسال تذكير</div>
+                    <div style="font-size:10px;color:var(--text-secondary)">إشعار قبل ساعة</div>
+                  </div>
+                  <div class="toggle"></div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn-live-ui" style="width:100%;margin-top:8px">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              جدولة البث
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">جدولة بث (للشركات)</div>
+        <div class="ui-screen-num">25 · Schedule Broadcast</div>
+      </div>
+    </div>
+
+    <!-- 26 Schedule Visit -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen">
+          <div class="app-bar">
+            <button class="icon-btn" style="background:transparent;width:36px;height:36px">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <h1 class="app-bar-title">حجز زيارة</h1>
+          </div>
+
+          <div style="padding:0 20px 100px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;gap:10px;padding:12px;background:var(--primary-50);border-radius:12px;align-items:center">
+              <div style="width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,#79C9BF,#2E8C83)"></div>
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:13px;color:var(--text-primary)">برج الياسمين السكني</div>
+                <div style="font-size:11px;color:var(--text-secondary)">الرياض · 180 م² · 850K ر.س</div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:12px;font-weight:700;margin:0 0 8px;color:var(--text-secondary)">اختر التاريخ</h3>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+                <div style="text-align:center;padding:8px 2px;background:var(--surface);border-radius:8px">
+                  <div style="font-size:9px;color:var(--text-tertiary);font-weight:600">أحد</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">12</div>
+                </div>
+                <div style="text-align:center;padding:8px 2px;background:var(--surface);border-radius:8px">
+                  <div style="font-size:9px;color:var(--text-tertiary);font-weight:600">إثن</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">13</div>
+                </div>
+                <div style="text-align:center;padding:8px 2px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border-radius:8px;box-shadow:0 4px 12px rgba(77,182,172,0.30)">
+                  <div style="font-size:9px;font-weight:600;opacity:0.9">ثلاث</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">14</div>
+                </div>
+                <div style="text-align:center;padding:8px 2px;background:var(--surface);border-radius:8px">
+                  <div style="font-size:9px;color:var(--text-tertiary);font-weight:600">أربع</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">15</div>
+                </div>
+                <div style="text-align:center;padding:8px 2px;background:var(--surface);border-radius:8px;opacity:0.4">
+                  <div style="font-size:9px;color:var(--text-tertiary);font-weight:600">خميس</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">16</div>
+                </div>
+                <div style="text-align:center;padding:8px 2px;background:var(--surface);border-radius:8px;opacity:0.4">
+                  <div style="font-size:9px;color:var(--text-tertiary);font-weight:600">جمعة</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">17</div>
+                </div>
+                <div style="text-align:center;padding:8px 2px;background:var(--surface);border-radius:8px;opacity:0.4">
+                  <div style="font-size:9px;color:var(--text-tertiary);font-weight:600">سبت</div>
+                  <div style="font-size:14px;font-weight:800;margin-top:2px">18</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-size:12px;font-weight:700;margin:0 0 8px;color:var(--text-secondary)">الوقت المتاح</h3>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+                <button style="padding:10px;background:var(--surface);color:var(--text-primary);border:1.5px solid var(--border);border-radius:10px;font-weight:700;font-size:12px;cursor:pointer">10:00 ص</button>
+                <button style="padding:10px;background:var(--primary);color:white;border:1.5px solid var(--primary);border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(77,182,172,0.30)">2:00 م</button>
+                <button style="padding:10px;background:var(--surface);color:var(--text-primary);border:1.5px solid var(--border);border-radius:10px;font-weight:700;font-size:12px;cursor:pointer">4:30 م</button>
+                <button style="padding:10px;background:var(--surface);color:var(--text-primary);border:1.5px solid var(--border);border-radius:10px;font-weight:700;font-size:12px;cursor:pointer">6:00 م</button>
+                <button style="padding:10px;background:var(--surface);color:var(--text-primary);border:1.5px solid var(--border);border-radius:10px;font-weight:700;font-size:12px;cursor:pointer">7:30 م</button>
+                <button style="padding:10px;background:var(--surface);color:var(--text-primary);border:1.5px solid var(--border);border-radius:10px;font-weight:700;font-size:12px;cursor:pointer;opacity:0.4">9:00 م</button>
+              </div>
+            </div>
+
+            <div class="field"><label class="field-label">الاسم الكامل</label><input class="field-input" value="أحمد محمد" style="padding:12px"></div>
+            <div class="field"><label class="field-label">رقم الجوال</label><input class="field-input" value="50 123 4567" style="padding:12px"></div>
+            <div class="field"><label class="field-label">ملاحظات إضافية</label>
+              <textarea class="field-input" style="height:60px;padding:12px;resize:none;font-family:inherit" placeholder="أي تفاصيل تود مشاركتها..."></textarea>
+            </div>
+
+            <div style="background:var(--surface);border-radius:12px;padding:12px">
+              <h4 style="font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.04em;margin:0 0 8px">ملخص الحجز</h4>
+              <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0">
+                <span style="color:var(--text-secondary)">التاريخ</span>
+                <span style="font-weight:700">14 يناير 2026</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0">
+                <span style="color:var(--text-secondary)">الوقت</span>
+                <span style="font-weight:700">2:00 م</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0">
+                <span style="color:var(--text-secondary)">الموقع</span>
+                <span style="font-weight:700">الرياض، الياسمين</span>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--border);padding:10px 20px">
+            <button class="btn-primary-ui" style="width:100%">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              تأكيد الحجز
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">حجز زيارة</div>
+        <div class="ui-screen-num">26 · Schedule Visit</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:8px;margin:40px 0 60px;flex-wrap:wrap">
+    <a href="ui-account.html" class="btn btn-secondary">→ السابق: الحساب</a>
+    <a href="../ui.html" class="btn btn-primary">العودة لكل المجموعات</a>
+  </div>
+
+  <footer style="padding:40px 24px;text-align:center;border-top:1px solid var(--border);color:var(--text-secondary);font-size:13px">
+    <p>© 2026 Nexa Live · UI/UX v1.0 · 26 Final Designs · Complete Deliverable</p>
+  </footer>
+
+  <script src="../js/theme.js"></script>
+</body>
+</html>

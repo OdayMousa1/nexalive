@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexa Live — Logo Animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      min-height: 100vh;
+      margin: 0;
+      padding: var(--space-6);
+      transition: background var(--duration-slow) var(--ease-out);
+    }
+
+    .logo-stage {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+    }
+
+    /* Logo SVG animations */
+    .logo-svg { width: 200px; height: 200px; }
+
+    /* House → Pin transformation */
+    .house-body {
+      animation: houseAppear 0.6s var(--ease-out) both;
+      transform-origin: center;
+    }
+    .house-roof {
+      animation: roofAppear 0.5s 0.4s var(--ease-out) both;
+      transform-origin: bottom center;
+    }
+
+    .pin-group {
+      opacity: 0;
+      animation: pinForm 1.0s 1.0s var(--ease-spring) both;
+      transform-origin: center;
+    }
+
+    .pin-glow {
+      opacity: 0;
+      animation: glowAppear 0.8s 1.8s var(--ease-out) both;
+      transform-origin: center;
+    }
+
+    .live-pulse {
+      opacity: 0;
+      transform-origin: center;
+      animation:
+        liveAppear 0.5s 2.4s var(--ease-spring) both,
+        liveBeat 1.6s 2.9s var(--ease-in-out) infinite;
+    }
+
+    .wordmark {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: wordmarkIn 0.8s 3.0s var(--ease-out) both;
+    }
+
+    @keyframes houseAppear {
+      0% { opacity: 0; transform: scale(0.4) translateY(20px); }
+      60% { transform: scale(1.05) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes roofAppear {
+      0% { opacity: 0; transform: scale(0.6); }
+      60% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pinForm {
+      0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes glowAppear {
+      0% { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 0.6; transform: scale(1); }
+    }
+    @keyframes liveAppear {
+      0% { opacity: 0; transform: scale(0); }
+      60% { transform: scale(1.4); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes liveBeat {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,77,77,0.6)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(255,77,77,0.8)); }
+    }
+    @keyframes wordmarkIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .controls {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .info {
+      max-width: 540px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: var(--text-caption);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <div class="top-nav-brand">
+      <div class="brand-mark">N</div>
+      Nexa Live
+    </div>
+    <div class="top-nav-links">
+      <a class="top-nav-link" href="index.html">الرئيسية</a>
+      <a class="top-nav-link" href="cover.html">Cover</a>
+      <a class="top-nav-link" href="framework.html">Framework</a>
+      <a class="top-nav-link" href="ui.html">UI / UX</a>
+      <a class="top-nav-link active" href="logo.html">Logo</a>
+      <button class="theme-toggle" aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="logo-stage">
+    <!-- Logo SVG: House → Pin → Pulse -->
+    <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Nexa Live Logo">
+      <defs>
+        <linearGradient id="primaryGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6FD0C7"/>
+          <stop offset="100%" stop-color="#2E8C83"/>
+        </linearGradient>
+        <radialGradient id="glowGrad" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stop-color="#4DB6AC" stop-opacity="0.7"/>
+          <stop offset="60%" stop-color="#4DB6AC" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#4DB6AC" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+          <feOffset dx="0" dy="6" result="offsetblur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.25"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Glow halo -->
+      <circle class="pin-glow" cx="100" cy="90" r="80" fill="url(#glowGrad)"/>
+
+      <!-- House (transforms into pin) -->
+      <g class="house-body">
+        <!-- Base rectangle of house -->
+        <rect x="65" y="80" width="70" height="55" rx="4" fill="url(#primaryGrad)"/>
+        <!-- Door -->
+        <rect x="92" y="105" width="16" height="30" rx="2" fill="white" opacity="0.95"/>
+        <!-- Windows -->
+        <rect x="73" y="90" width="14" height="14" rx="2" fill="white" opacity="0.9"/>
+        <rect x="113" y="90" width="14" height="14" rx="2" fill="white" opacity="0.9"/>
+      </g>
+
+      <!-- Roof → Pin tip -->
+      <g class="house-roof">
+        <path d="M 55 82 L 100 45 L 145 82 Z" fill="url(#primaryGrad)"/>
+      </g>
+
+      <!-- Pin group (the morphed location pin) -->
+      <g class="pin-group" filter="url(#pinShadow)">
+        <!-- Pin shape -->
+        <path d="M 100 30
+                 C 75 30, 55 50, 55 75
+                 C 55 95, 75 115, 100 145
+                 C 125 115, 145 95, 145 75
+                 C 145 50, 125 30, 100 30 Z"
+              fill="url(#primaryGrad)"/>
+        <!-- Inner ring (hole) -->
+        <circle cx="100" cy="73" r="14" fill="white"/>
+      </g>
+
+      <!-- Live pulse -->
+      <g class="live-pulse">
+        <circle cx="135" cy="55" r="14" fill="#FF4D4D"/>
+        <circle cx="135" cy="55" r="6" fill="white"/>
+      </g>
+    </svg>
+
+    <!-- Wordmark -->
+    <div class="wordmark row gap-3" style="font-size: var(--text-h2); font-weight: 800;">
+      <span style="color: var(--text-primary);">Nexa</span>
+      <span style="color: var(--primary);">Live</span>
+      <span class="badge badge-live">LIVE</span>
+    </div>
+
+    <div class="info">
+      <p><strong>Animation Sequence</strong> · House → Pin → Live Pulse → Wordmark</p>
+      <p>Duration 2.5–3.5s · Logo loops smoothly · Optimized for day & night mode</p>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" onclick="replay()">↻ Replay Animation</button>
+      <button class="btn btn-primary" onclick="downloadSVG()">↓ Download SVG</button>
+      <button class="btn btn-ghost" onclick="toggleBg()">Switch Background</button>
+    </div>
+  </div>
+
+  <script>
+    function replay() {
+      // Force reflow to restart animations
+      document.querySelectorAll('.house-body, .house-roof, .pin-group, .pin-glow, .live-pulse, .wordmark')
+        .forEach(el => {
+          const clone = el.cloneNode(true);
+          el.parentNode.replaceChild(clone, el);
+        });
+    }
+
+    function downloadSVG() {
+      const svg = document.querySelector('.logo-svg').outerHTML;
+      const blob = new Blob([svg], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nexa-live-logo.svg';
+      a.click();
+    }
+
+    function toggleBg() {
+      const themes = ['day', 'night'];
+      const current = document.documentElement.getAttribute('data-theme') || 'day';
+      const next = themes[(themes.indexOf(current) + 1) % themes.length];
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('nexalive-theme', next);
+    }
+  </script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

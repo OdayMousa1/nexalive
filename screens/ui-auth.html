@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexa Live · UI · Authentication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/ui-screens.css">
+  <style>
+    body { background: var(--bg); color: var(--text-primary); font-family: var(--font-primary); }
+    .page-header { padding: 60px 24px 32px; max-width: 1400px; margin: 0 auto; text-align: center; }
+    .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--primary-50); color: var(--primary-dark); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .page-header h1 { font-size: 40px; font-weight: 900; margin: 0 0 8px; letter-spacing: -0.03em; }
+    .page-header p { color: var(--text-secondary); font-size: 14px; max-width: 600px; margin: 0 auto; }
+    .screens-grid { max-width: 1500px; margin: 0 auto; padding: 32px 24px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 56px 24px; justify-items: center; }
+    .ui-screen-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .ui-screen-label { text-align: center; }
+    .ui-screen-name { font-size: 14px; font-weight: 700; color: var(--text-primary); margin: 0; }
+    .ui-screen-num { font-family: var(--font-mono); font-size: 11px; color: var(--primary); font-weight: 700; background: var(--primary-50); padding: 3px 10px; border-radius: 999px; display: inline-block; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="top-nav-brand" href="../index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+      </div>
+      Nexa Live
+    </a>
+    <div class="top-nav-links">
+      <a class="top-nav-link" href="../index.html">الرئيسية</a>
+      <a class="top-nav-link" href="../cover.html">Cover</a>
+      <a class="top-nav-link" href="../framework.html">Framework</a>
+      <a class="top-nav-link active" href="../ui.html">UI / UX</a>
+      <a class="top-nav-link" href="../logo.html">Logo</a>
+      <button class="theme-toggle" aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="eyebrow">A · 8 شاشات</div>
+    <h1>المصادقة والتعريف</h1>
+    <p>Splash · Onboarding × 3 · Login · Register · OTP · Verification Success</p>
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:8px;margin-bottom:32px;flex-wrap:wrap">
+    <a href="../ui.html" class="btn btn-secondary btn-sm">← كل المجموعات</a>
+    <a href="ui-home.html" class="btn btn-primary btn-sm">التالي: الرئيسية ←</a>
+  </div>
+
+  <div class="screens-grid">
+
+    <!-- 01 Splash -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone" style="background:linear-gradient(135deg,#4DB6AC 0%,#2E8C83 100%);justify-content:center;align-items:center;display:flex;flex-direction:column">
+        <div class="ui-notch"></div>
+        <svg viewBox="0 0 200 200" width="120" height="120" style="filter:drop-shadow(0 20px 40px rgba(0,0,0,0.25))">
+          <path d="M100 30 C 75 30, 55 50, 55 75 C 55 95, 75 115, 100 145 C 125 115, 145 95, 145 75 C 145 50, 125 30, 100 30 Z" fill="white"/>
+          <circle cx="100" cy="73" r="14" fill="#2E8C83"/>
+          <circle cx="135" cy="55" r="14" fill="#FF4D4D"/>
+          <circle cx="135" cy="55" r="6" fill="white"/>
+        </svg>
+        <div style="margin-top:28px;color:white;font-size:32px;font-weight:900;letter-spacing:-0.02em">Nexa Live</div>
+        <div style="color:rgba(255,255,255,0.85);font-size:13px;margin-top:6px">منصة البث العقاري المباشر</div>
+        <div style="position:absolute;bottom:60px;display:flex;gap:6px">
+          <div style="width:8px;height:8px;background:white;border-radius:50%;animation:pulse-live 1.6s infinite"></div>
+          <div style="width:8px;height:8px;background:rgba(255,255,255,0.5);border-radius:50%"></div>
+          <div style="width:8px;height:8px;background:rgba(255,255,255,0.5);border-radius:50%"></div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">Splash Screen</div>
+        <div class="ui-screen-num">01 · شاشة البداية</div>
+      </div>
+    </div>
+
+    <!-- 02 Onboarding 1 -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:0 24px;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:24px">
+          <div style="display:flex;justify-content:flex-end;padding-top:8px">
+            <button style="background:transparent;border:none;color:var(--text-secondary);font-weight:600;font-size:14px;padding:8px 12px;cursor:pointer">تخطي</button>
+          </div>
+          <div style="text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div style="width:200px;height:200px;margin:0 auto;background:linear-gradient(135deg,var(--primary-50),var(--primary-100));border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative">
+              <svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="var(--primary-dark)" stroke-width="1.5">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <path d="M9 22V12h6v10"/>
+                <circle cx="17" cy="6" r="3" fill="var(--primary)"/>
+              </svg>
+              <div style="position:absolute;top:20px;right:30px;width:40px;height:40px;background:var(--accent-gold);border-radius:50%;opacity:0.3"></div>
+              <div style="position:absolute;bottom:30px;left:20px;width:30px;height:30px;background:var(--live-red);border-radius:50%;opacity:0.3"></div>
+            </div>
+            <h1 style="font-size:26px;font-weight:800;color:var(--text-primary);margin:28px 0 12px;line-height:1.3">اكتشف المشاريع العقارية مباشرة</h1>
+            <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;max-width:280px;margin:0 auto">عروض حية من أفضل المطورين والتجار الموثوقين في منطقتك</p>
+          </div>
+          <div>
+            <div style="display:flex;gap:6px;justify-content:center;margin-bottom:20px">
+              <div style="width:24px;height:6px;background:var(--primary);border-radius:3px"></div>
+              <div style="width:6px;height:6px;background:var(--border-strong);border-radius:3px"></div>
+              <div style="width:6px;height:6px;background:var(--border-strong);border-radius:3px"></div>
+            </div>
+            <button class="btn-primary-ui" style="width:100%">التالي
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">Onboarding 1 · Discovery</div>
+        <div class="ui-screen-num">02 · تعريف - الاكتشاف</div>
+      </div>
+    </div>
+
+    <!-- 03 Onboarding 2 -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:0 24px;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:24px">
+          <div style="display:flex;justify-content:flex-end;padding-top:8px">
+            <button style="background:transparent;border:none;color:var(--text-secondary);font-weight:600;font-size:14px;padding:8px 12px;cursor:pointer">تخطي</button>
+          </div>
+          <div style="text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div style="width:200px;height:200px;margin:0 auto;background:linear-gradient(135deg,var(--accent-gold-soft),#F5E6C8);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative">
+              <svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#B8923F" stroke-width="1.5">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                <path d="M8 9h8M8 13h5"/>
+              </svg>
+              <div style="position:absolute;top:30px;right:20px;width:32px;height:32px;background:white;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--primary-dark)" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+              </div>
+            </div>
+            <h1 style="font-size:26px;font-weight:800;color:var(--text-primary);margin:28px 0 12px;line-height:1.3">تواصل مع المطورين والتجار</h1>
+            <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;max-width:280px;margin:0 auto">دردشة مباشرة، أسئلة فورية، وإجابات من مصادر موثوقة</p>
+          </div>
+          <div>
+            <div style="display:flex;gap:6px;justify-content:center;margin-bottom:20px">
+              <div style="width:6px;height:6px;background:var(--border-strong);border-radius:3px"></div>
+              <div style="width:24px;height:6px;background:var(--primary);border-radius:3px"></div>
+              <div style="width:6px;height:6px;background:var(--border-strong);border-radius:3px"></div>
+            </div>
+            <button class="btn-primary-ui" style="width:100%">التالي
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">Onboarding 2 · Trust</div>
+        <div class="ui-screen-num">03 · تعريف - الثقة</div>
+      </div>
+    </div>
+
+    <!-- 04 Onboarding 3 -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:0 24px;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:24px">
+          <div style="display:flex;justify-content:flex-end;padding-top:8px">
+            <button style="background:transparent;border:none;color:var(--text-secondary);font-weight:600;font-size:14px;padding:8px 12px;cursor:pointer">تخطي</button>
+          </div>
+          <div style="text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center">
+            <div style="width:200px;height:200px;margin:0 auto;background:linear-gradient(135deg,#D4F4DD,#A7E8B8);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative">
+              <svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#1F8A3D" stroke-width="1.5">
+                <path d="M12 2L4 7v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V7l-8-5z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <div style="position:absolute;top:25px;right:25px;width:24px;height:24px;background:#22C55E;border-radius:50%;border:3px solid white"></div>
+            </div>
+            <h1 style="font-size:26px;font-weight:800;color:var(--text-primary);margin:28px 0 12px;line-height:1.3">استثمر بثقة وأمان</h1>
+            <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;max-width:280px;margin:0 auto">جميع المعلنين مرخصون وموثقون · ضمان شفافية كاملة</p>
+          </div>
+          <div>
+            <div style="display:flex;gap:6px;justify-content:center;margin-bottom:20px">
+              <div style="width:6px;height:6px;background:var(--border-strong);border-radius:3px"></div>
+              <div style="width:6px;height:6px;background:var(--border-strong);border-radius:3px"></div>
+              <div style="width:24px;height:6px;background:var(--primary);border-radius:3px"></div>
+            </div>
+            <button class="btn-primary-ui" style="width:100%">ابدأ الآن
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">Onboarding 3 · Security</div>
+        <div class="ui-screen-num">04 · تعريف - الأمان</div>
+      </div>
+    </div>
+
+    <!-- 05 Login -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:20px 24px;display:flex;flex-direction:column;gap:16px;overflow-y:auto">
+          <div style="display:flex;justify-content:flex-end">
+            <button class="icon-btn" style="background:transparent">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+          <div style="text-align:center;padding:12px 0">
+            <div style="width:64px;height:64px;margin:0 auto;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;box-shadow:0 12px 32px rgba(77,182,172,0.30)">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+            </div>
+            <h2 style="font-size:22px;font-weight:800;margin:14px 0 4px">مرحباً بعودتك</h2>
+            <p style="color:var(--text-secondary);font-size:13px;margin:0">سجّل دخولك للمتابعة</p>
+          </div>
+          <div class="field">
+            <label class="field-label">البريد الإلكتروني أو الجوال</label>
+            <div class="field-input-wrap">
+              <input class="field-input" value="ahmed@example.com" style="padding-right:42px">
+              <svg class="field-input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">كلمة المرور</label>
+            <div class="field-input-wrap">
+              <input class="field-input" type="password" value="••••••••" style="padding-right:42px">
+              <svg class="field-input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:-8px">
+            <a href="#" style="font-size:12px;color:var(--primary);font-weight:600;text-decoration:none">نسيت كلمة المرور؟</a>
+          </div>
+          <button class="btn-primary-ui" style="width:100%">تسجيل الدخول</button>
+          <div style="display:flex;align-items:center;gap:12px;margin:8px 0">
+            <div style="flex:1;height:1px;background:var(--border)"></div>
+            <span style="color:var(--text-tertiary);font-size:12px">أو</span>
+            <div style="flex:1;height:1px;background:var(--border)"></div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <button class="icon-btn" style="flex:1;height:48px;border-radius:12px;background:var(--surface);border:1px solid var(--border)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+            </button>
+            <button class="icon-btn" style="flex:1;height:48px;border-radius:12px;background:var(--surface);border:1px solid var(--border)">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            </button>
+          </div>
+          <div style="text-align:center;margin-top:8px;font-size:13px;color:var(--text-secondary)">
+            ليس لديك حساب؟ <a href="#" style="color:var(--primary);font-weight:700;text-decoration:none">إنشاء حساب</a>
+          </div>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">تسجيل الدخول</div>
+        <div class="ui-screen-num">05 · Login</div>
+      </div>
+    </div>
+
+    <!-- 06 Register -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:16px 20px;display:flex;flex-direction:column;gap:10px;overflow-y:auto">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <button class="icon-btn" style="background:transparent;width:36px;height:36px">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </button>
+            <div style="font-size:11px;color:var(--text-secondary)">1 / 2</div>
+          </div>
+          <h2 style="font-size:22px;font-weight:800;margin:4px 0 0">إنشاء حساب</h2>
+          <div style="display:flex;gap:6px;margin:8px 0 0">
+            <button style="flex:1;padding:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border:none;border-radius:12px;font-weight:700;font-size:13px;cursor:pointer">فرد</button>
+            <button style="flex:1;padding:12px;background:var(--surface);color:var(--text-primary);border:1.5px solid var(--border);border-radius:12px;font-weight:700;font-size:13px;cursor:pointer">منشأة</button>
+          </div>
+          <div class="field" style="margin-top:8px"><label class="field-label">الاسم الكامل</label><input class="field-input" value="أحمد محمد" style="padding:12px"></div>
+          <div class="field"><label class="field-label">البريد الإلكتروني</label><input class="field-input" value="ahmed@example.com" style="padding:12px"></div>
+          <div class="field"><label class="field-label">رقم الجوال</label>
+            <div style="display:flex;gap:6px">
+              <input class="field-input" value="50 123 4567" style="padding:12px;flex:1">
+              <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:0 10px;display:flex;align-items:center;gap:4px;font-weight:600;font-size:12px">+966 🇸🇦</div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">كلمة المرور</label>
+            <input class="field-input" type="password" value="•••••••••" style="padding:12px">
+            <div style="display:flex;gap:3px;margin-top:6px">
+              <div style="flex:1;height:4px;background:var(--success);border-radius:2px"></div>
+              <div style="flex:1;height:4px;background:var(--success);border-radius:2px"></div>
+              <div style="flex:1;height:4px;background:var(--success);border-radius:2px"></div>
+              <div style="flex:1;height:4px;background:var(--border);border-radius:2px"></div>
+            </div>
+            <div style="font-size:10px;color:var(--success);font-weight:700;margin-top:3px">قوية</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:flex-start;margin-top:4px">
+            <input type="checkbox" checked style="margin-top:2px">
+            <div style="font-size:11px;color:var(--text-secondary);line-height:1.4">أوافق على <a href="#" style="color:var(--primary);font-weight:600">الشروط</a> و<a href="#" style="color:var(--primary);font-weight:600">سياسة الخصوصية</a></div>
+          </div>
+          <button class="btn-primary-ui" style="width:100%;margin-top:4px">متابعة</button>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">إنشاء حساب</div>
+        <div class="ui-screen-num">06 · Register</div>
+      </div>
+    </div>
+
+    <!-- 07 OTP -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:32px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px">
+          <div style="width:72px;height:72px;background:linear-gradient(135deg,var(--primary-50),var(--primary-100));border-radius:20px;display:flex;align-items:center;justify-content:center">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--primary-dark)" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h2 style="font-size:22px;font-weight:800;margin:0">أدخل رمز التحقق</h2>
+          <p style="color:var(--text-secondary);font-size:13px;margin:0;line-height:1.6">تم إرسال رمز إلى<br><strong style="color:var(--text-primary)">+966 50 ••• ••67</strong></p>
+          <div style="display:flex;gap:8px;margin:4px 0" dir="ltr">
+            <input maxlength="1" value="4" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:800;border:2px solid var(--primary);border-radius:12px;background:var(--bg);color:var(--text-primary);outline:none">
+            <input maxlength="1" value="7" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:800;border:2px solid var(--primary);border-radius:12px;background:var(--bg);color:var(--text-primary);outline:none">
+            <input maxlength="1" value="2" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:800;border:2px solid var(--primary);border-radius:12px;background:var(--bg);color:var(--text-primary);outline:none">
+            <input maxlength="1" value="9" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:800;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text-primary);outline:none">
+            <input maxlength="1" placeholder="•" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:800;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text-primary);outline:none">
+            <input maxlength="1" placeholder="•" style="width:44px;height:52px;text-align:center;font-size:22px;font-weight:800;border:2px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text-primary);outline:none">
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:12px">
+            <span>إعادة الإرسال خلال</span>
+            <span style="color:var(--primary);font-weight:700">00:45</span>
+          </div>
+          <button class="btn-primary-ui" style="width:100%;margin-top:8px">تأكيد</button>
+          <a href="#" style="color:var(--text-secondary);font-size:12px;text-decoration:none">تغيير رقم الجوال</a>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">رمز التحقق OTP</div>
+        <div class="ui-screen-num">07 · OTP Verification</div>
+      </div>
+    </div>
+
+    <!-- 08 Success -->
+    <div class="ui-screen-wrap">
+      <div class="ui-phone">
+        <div class="ui-notch"></div>
+        <div class="ui-status"><span>9:41</span><div style="display:flex;gap:6px"><div style="width:18px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:14px;height:11px;background:var(--text-primary);border-radius:2px"></div><div style="width:24px;height:11px;background:var(--text-primary);border-radius:3px"></div></div></div>
+        <div class="ui-screen" style="padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px">
+          <div style="position:relative;width:120px;height:120px">
+            <div style="position:absolute;inset:0;background:radial-gradient(circle,var(--success) 0%,transparent 70%);opacity:0.2;animation:pulse-live 2s infinite"></div>
+            <div style="position:relative;width:100%;height:100%;background:linear-gradient(135deg,var(--success),#16A34A);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(34,197,94,0.3)">
+              <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <h2 style="font-size:26px;font-weight:800;margin:6px 0 2px">تم التحقق بنجاح!</h2>
+          <p style="color:var(--text-secondary);font-size:14px;margin:0;line-height:1.6;max-width:280px">مرحباً أحمد · حسابك جاهز للاستخدام. استمتع بتجربة فريدة في عالم العقارات.</p>
+          <div style="background:var(--surface);border-radius:14px;padding:14px;width:100%;margin-top:12px;display:flex;align-items:center;gap:10px">
+            <div class="ui-avatar" style="background:linear-gradient(135deg,#FFB088,#FF7A50);color:white">أ</div>
+            <div style="flex:1;text-align:right">
+              <div style="font-weight:700;color:var(--text-primary);font-size:14px">أحمد محمد</div>
+              <div style="font-size:11px;color:var(--text-secondary)">عضو منذ اليوم</div>
+            </div>
+            <span class="b-pill b-verified">
+              <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 12l2 2 4-4"/></svg>
+              موثق
+            </span>
+          </div>
+          <button class="btn-primary-ui" style="width:100%;margin-top:20px">استكشف التطبيق
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ui-screen-label">
+        <div class="ui-screen-name">تم التحقق بنجاح</div>
+        <div class="ui-screen-num">08 · Verification Success</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:8px;margin:40px 0 60px;flex-wrap:wrap">
+    <a href="../ui.html" class="btn btn-secondary">← كل المجموعات</a>
+    <a href="ui-home.html" class="btn btn-primary">التالي: الرئيسية ←</a>
+  </div>
+
+  <script src="../js/theme.js"></script>
+</body>
+</html>

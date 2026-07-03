@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexa Live · UI / UX · Final Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/ui-screens.css">
+  <style>
+    body { background: var(--bg); color: var(--text-primary); font-family: var(--font-primary); }
+    .page-header { padding: 80px 24px 40px; max-width: 1400px; margin: 0 auto; text-align: center; }
+    .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--primary-50); color: var(--primary-dark); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .page-header h1 { font-size: clamp(40px, 6vw, 72px); font-weight: 900; margin: 0 0 12px; letter-spacing: -0.04em; line-height: 1; }
+    .accent { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .page-header p { color: var(--text-secondary); max-width: 720px; margin: 0 auto; font-size: 16px; }
+    .screen-groups { max-width: 1400px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .group-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 28px; text-decoration: none; color: inherit; display: block; transition: all 200ms; position: relative; overflow: hidden; }
+    .group-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+    .group-card-num { display: inline-block; padding: 4px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-size: 11px; font-weight: 700; margin-bottom: 16px; }
+    .group-card h3 { font-size: 22px; font-weight: 800; margin: 0 0 8px; }
+    .group-card p { color: var(--text-secondary); font-size: 13px; margin: 0 0 20px; line-height: 1.6; }
+    .group-card-stats { display: flex; gap: 12px; }
+    .group-card-stat { flex: 1; padding: 12px; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); }
+    .group-card-stat-num { font-size: 20px; font-weight: 800; color: var(--primary-dark); }
+    .group-card-stat-label { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .group-card::after { content: "→"; position: absolute; top: 24px; left: 24px; font-size: 24px; color: var(--text-tertiary); transition: transform 200ms, color 200ms; }
+    [dir="rtl"] .group-card::after { content: "←"; left: auto; right: 24px; }
+    .group-card:hover::after { color: var(--primary); transform: translateX(4px); }
+    [dir="rtl"] .group-card:hover::after { transform: translateX(-4px); }
+    .preview-strip { display: flex; gap: 8px; margin-bottom: 16px; height: 60px; }
+    .preview-strip > div { flex: 1; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a class="top-nav-brand" href="index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+      </div>
+      Nexa Live
+    </a>
+    <div class="top-nav-links">
+      <a class="top-nav-link" href="index.html">الرئيسية</a>
+      <a class="top-nav-link" href="cover.html">Cover</a>
+      <a class="top-nav-link" href="framework.html">Framework</a>
+      <a class="top-nav-link active" href="ui.html">UI / UX</a>
+      <a class="top-nav-link" href="logo.html">Logo</a>
+      <button class="theme-toggle" aria-label="تبديل الوضع">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="eyebrow">03 · NexaLive UI / UX</div>
+    <h1>التصميم <span class="accent">النهائي</span></h1>
+    <p>٢٦ شاشة عالية الدقة · كاملة التفاعل · جاهزة للتسليم · تدعم الوضع النهاري والليلي · جميع الحقوق محفوظة لـ Nexa Live v1.0</p>
+  </div>
+
+  <div class="screen-groups">
+    <a class="group-card" href="screens/ui-auth.html">
+      <div class="group-card-num">A</div>
+      <h3>المصادقة والتعريف</h3>
+      <p>Splash · Onboarding × 3 · Login · Register · OTP · Success</p>
+      <div class="preview-strip">
+        <div style="background:linear-gradient(135deg,#4DB6AC,#2E8C83)"></div>
+        <div style="background:linear-gradient(135deg,#FFD66B,#F59E0B)"></div>
+        <div style="background:linear-gradient(135deg,#B197FC,#7C5CFC)"></div>
+        <div style="background:linear-gradient(135deg,#FFB088,#FF7A50)"></div>
+      </div>
+      <div class="group-card-stats">
+        <div class="group-card-stat"><div class="group-card-stat-num">8</div><div class="group-card-stat-label">شاشات</div></div>
+        <div class="group-card-stat"><div class="group-card-stat-num">100%</div><div class="group-card-stat-label">دقة كاملة</div></div>
+      </div>
+    </a>
+
+    <a class="group-card" href="screens/ui-home.html">
+      <div class="group-card-num">B</div>
+      <h3>الرئيسية والبث</h3>
+      <p>Home · Live Viewer · Live Host · Community Chat</p>
+      <div class="preview-strip">
+        <div style="background:linear-gradient(135deg,#4DB6AC,#2E8C83)"></div>
+        <div style="background:linear-gradient(135deg,#FF4D4D,#D63838)"></div>
+        <div style="background:linear-gradient(135deg,#1F2937,#374151)"></div>
+        <div style="background:linear-gradient(135deg,#22C55E,#16A34A)"></div>
+      </div>
+      <div class="group-card-stats">
+        <div class="group-card-stat"><div class="group-card-stat-num">4</div><div class="group-card-stat-label">شاشات</div></div>
+        <div class="group-card-stat"><div class="group-card-stat-num">100%</div><div class="group-card-stat-label">دقة كاملة</div></div>
+      </div>
+    </a>
+
+    <a class="group-card" href="screens/ui-property.html">
+      <div class="group-card-num">C</div>
+      <h3>العقارات</h3>
+      <p>Listings · Details · Search · Add Property</p>
+      <div class="preview-strip">
+        <div style="background:linear-gradient(135deg,#79C9BF,#2E8C83)"></div>
+        <div style="background:linear-gradient(135deg,#B197FC,#7C5CFC)"></div>
+        <div style="background:linear-gradient(135deg,#FFD66B,#F59E0B)"></div>
+        <div style="background:linear-gradient(135deg,#FF8E8E,#FF4D4D)"></div>
+      </div>
+      <div class="group-card-stats">
+        <div class="group-card-stat"><div class="group-card-stat-num">4</div><div class="group-card-stat-label">شاشات</div></div>
+        <div class="group-card-stat"><div class="group-card-stat-num">100%</div><div class="group-card-stat-label">دقة كاملة</div></div>
+      </div>
+    </a>
+
+    <a class="group-card" href="screens/ui-account.html">
+      <div class="group-card-num">D</div>
+      <h3>الحساب والإعدادات</h3>
+      <p>Profile · Edit · Notifications · Settings · Saved · Subscriptions</p>
+      <div class="preview-strip">
+        <div style="background:linear-gradient(135deg,#FFB088,#FF7A50)"></div>
+        <div style="background:linear-gradient(135deg,#4DB6AC,#2E8C83)"></div>
+        <div style="background:linear-gradient(135deg,#B197FC,#7C5CFC)"></div>
+        <div style="background:linear-gradient(135deg,#1F2937,#374151)"></div>
+      </div>
+      <div class="group-card-stats">
+        <div class="group-card-stat"><div class="group-card-stat-num">6</div><div class="group-card-stat-label">شاشات</div></div>
+        <div class="group-card-stat"><div class="group-card-stat-num">100%</div><div class="group-card-stat-label">دقة كاملة</div></div>
+      </div>
+    </a>
+
+    <a class="group-card" href="screens/ui-dashboards.html">
+      <div class="group-card-num">E</div>
+      <h3>لوحات التحكم</h3>
+      <p>Company Dashboard · Admin Dashboard · Schedule Broadcast</p>
+      <div class="preview-strip">
+        <div style="background:linear-gradient(135deg,#2E8C83,#1F6B63)"></div>
+        <div style="background:linear-gradient(135deg,#1F2937,#374151)"></div>
+        <div style="background:linear-gradient(135deg,#FF4D4D,#D63838)"></div>
+      </div>
+      <div class="group-card-stats">
+        <div class="group-card-stat"><div class="group-card-stat-num">4</div><div class="group-card-stat-label">شاشات</div></div>
+        <div class="group-card-stat"><div class="group-card-stat-num">100%</div><div class="group-card-stat-label">دقة كاملة</div></div>
+      </div>
+    </a>
+  </div>
+
+  <footer style="padding:40px 24px;text-align:center;border-top:1px solid var(--border);color:var(--text-secondary);font-size:13px">
+    <p>© 2026 Nexa Live · UI/UX v1.0 · 26 Final Designs · Day & Night Mode</p>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>
